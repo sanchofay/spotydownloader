@@ -4,7 +4,8 @@
 
 Вставьте ссылку на трек, альбом, плейлист или исполнителя Spotify — программа скачает аудио
 с YouTube Music, а название, артиста, альбом, номер трека и обложку возьмёт из Spotify.
-Аккаунт Spotify и ключи API для обычной работы не нужны.
+Аккаунт Spotify и ключи API для обычной работы не нужны. **Python устанавливать не нужно** —
+программа приносит свой.
 
 > **Только для личного использования.** Аудио из Spotify напрямую не скачивается —
 > источником звука служит YouTube Music. Используйте программу для личных целей
@@ -54,39 +55,34 @@ yt-dlp и ffmpeg. Для работы yt-dlp с YouTube используется
 | Компонент | Версия |
 | --------- | ------ |
 | Windows | 10 или 11 (64-bit) |
-| Python | 3.11 или новее (рекомендуется 3.12 / 3.13) |
-| Интернет | обязателен |
-| Свободное место | ≈300 МБ (библиотеки, ffmpeg, Deno) + место под музыку |
+| Интернет | обязателен при установке и скачивании |
+| Свободное место | ≈400 МБ (Python, библиотеки, ffmpeg, Deno) + место под музыку |
+
+Python, ffmpeg и Deno вручную ставить **не нужно** — установщик всё сделает сам.
 
 ## Установка
 
-### Шаг 1. Python
+### Вариант 1. Установщик (рекомендуется)
 
-1. Скачайте установщик с [python.org/downloads](https://www.python.org/downloads/).
-2. В первом окне установщика **обязательно** поставьте галку **Add python.exe to PATH**
-   и только потом жмите «Install Now». Без этой галки ничего не заработает.
+1. Скачайте `SpotyDownloader-Setup-6.0.exe` со страницы
+   [Releases](https://github.com/sanchofay/spotydownloadertwo/releases).
+2. Запустите его. Права администратора не нужны: программа ставится в ваш профиль.
+3. Установщик сам скачает Python, spotDL, yt-dlp, ffmpeg и Deno (пара минут, нужен интернет).
+4. Запускайте программу ярлыком на рабочем столе или из меню «Пуск».
 
-> Если Python уже установлен, но вместо него открывается Microsoft Store:
-> «Параметры → Приложения → Дополнительные параметры приложений → Псевдонимы выполнения
-> приложений» — выключите `python.exe` и `python3.exe`.
+### Вариант 2. Portable-версия (zip)
 
-### Шаг 2. Программа
-
-1. Скачайте архив `spotydownloader_v5.1.zip` со страницы
-   [Releases](https://github.com/sanchofay/spotydownloadertwo/releases) и **распакуйте** его
-   в удобную папку (например, `C:\spotify-dl`). Из архива запускать нельзя.
+1. Скачайте `spotydownloader_v6.0.zip` и **распакуйте** его в удобную папку
+   (например, `C:\spotify-dl`). Из архива запускать нельзя.
 2. Дважды кликните по **`install.bat`**. Он сам:
-   - проверит Python;
+   - скачает автономный Python 3.12 в папку программы (системный Python не трогается);
    - установит spotDL и yt-dlp;
-   - скачает ffmpeg;
-   - скачает Deno (если его нет).
-3. Дождитесь надписи «Готово» (пара минут) и нажмите любую клавишу.
+   - скачает ffmpeg и Deno, если их нет.
+3. Дождитесь надписи «Готово» и нажмите любую клавишу.
+4. Запускайте программу через **`run.bat`** — окно откроется без консоли.
 
-### Шаг 3. Запуск
-
-Двойной клик по **`run.bat`** — откроется окно программы. Консоль не появляется
-(окно `run.bat` мигнёт на долю секунды — это нормально). Если окно не открылось,
-смотрите раздел [Решение проблем](#решение-проблем).
+> Если установка оборвалась, просто запустите `install.bat` ещё раз — уже скачанное
+> не качается повторно. Что пошло не так, видно в файле `install.log` рядом с программой.
 
 ## Использование
 
@@ -156,11 +152,11 @@ spotDL иногда находит на YouTube неподходящий рол�
 
 | Симптом | Что делать |
 | ------- | ---------- |
-| Окно программы не открылось | Ошибки запуска пишутся в `%USERPROFILE%\.spotify_dl_gui\error.log` (Win+R → `%USERPROFILE%\.spotify_dl_gui`). Если там пусто — запустите из терминала `python spotify_dl_gui.py` и посмотрите вывод. |
-| «python не является командой» / открывается Microsoft Store | Python не в PATH: выключите псевдонимы (см. Шаг 1) или переустановите Python с галкой **Add python.exe to PATH**. |
-| «spotDL не установлен» в журнале | Запустите `install.bat` ещё раз и запускайте программу через `run.bat`. |
-| «FFmpeg is not installed» | `python -m spotdl --download-ffmpeg` (или повторный `install.bat`). |
-| Красная строка про Deno | `python -m spotdl --download-deno`. Запасной вариант: `winget install DenoLand.Deno`, затем откройте новый терминал. |
+| Установка оборвалась | Запустите `install.bat` ещё раз (или ярлык «Обновить компоненты»). Подробности — в `install.log` в папке программы. |
+| Окно программы не открылось | Ошибки запуска пишутся в `%USERPROFILE%\.spotify_dl_gui\error.log` (Win+R → `%USERPROFILE%\.spotify_dl_gui`). Если там пусто — запустите из терминала `python\python.exe spotify_dl_gui.py` из папки программы и посмотрите вывод. |
+| «spotDL не установлен» в журнале | Запустите `install.bat` ещё раз и запускайте программу через `run.bat` или ярлык. |
+| «FFmpeg is not installed» | `python\python.exe -m spotdl --download-ffmpeg` из папки программы (или повторный `install.bat`). |
+| Красная строка про Deno | `python\python.exe -m spotdl --download-deno`. Запасной вариант: `winget install DenoLand.Deno`, затем откройте новый терминал. |
 | Суточный лимит Spotify (в логе `86400`, «rate/request limit») | Повторять бессмысленно — подождите до завтра или впишите свои ключи Spotify API в настройках. |
 | Трек 18+ («Sign in to confirm your age») | Выберите браузер для куки в настройках. Если не помогло — в этом браузере нет входа в YouTube с подтверждённым возрастом, либо используйте «Скачать так» с другим роликом. |
 | «Трек не найден на YouTube Music» | Найдите ролик вручную и используйте «Скачать так». |
@@ -169,58 +165,68 @@ spotDL иногда находит на YouTube неподходящий рол�
 
 ## Ручная установка (если install.bat не сработал)
 
-Откройте терминал (правый клик по «Пуск» → «Терминал») и выполняйте по одной команде:
+Все команды выполняются из папки программы и используют её собственный Python
+(системный Python не нужен). Откройте терминал в папке программы и выполняйте по одной:
 
 ```bat
-python --version
-python -m pip install -U spotdl "yt-dlp[default]"
-python -m spotdl --download-ffmpeg
-python -m spotdl --download-deno
+python\python.exe -m pip install -U spotdl "yt-dlp[default]"
+python\python.exe -m spotdl --download-ffmpeg
+python\python.exe -m spotdl --download-deno
 ```
 
-Проверка, что всё на месте (каждая команда должна показать версию):
+Если сам Python не скачался (шаг 1 установки), скачайте архив
+[cpython-3.12.16+20261215-x86_64-pc-windows-msvc-install_only.tar.gz](https://github.com/astral-sh/python-build-standalone/releases/download/20261215/cpython-3.12.16%2B20261215-x86_64-pc-windows-msvc-install_only.tar.gz)
+и распакуйте его в папку программы так, чтобы получился путь `python\python.exe`,
+затем повторите команды выше.
+
+Проверка, что всё на месте:
 
 ```bat
-python -m spotdl --version
-python -m yt_dlp --version
+python\python.exe -m spotdl --version
+python\python.exe -m yt_dlp --version
 ```
 
-Запуск без `run.bat`, из папки программы: `pythonw spotify_dl_gui.py`
-(с консолью для отладки: `python spotify_dl_gui.py`).
+Запуск без `run.bat`: `python\pythonw.exe spotify_dl_gui.py`
+(с консолью для отладки: `python\python.exe spotify_dl_gui.py`).
 
 ## Обновление
 
 **Компоненты** — раз в пару месяцев, а также при массовых ошибках скачивания:
+просто запустите `install.bat` ещё раз (или ярлык «Обновить компоненты» в меню «Пуск») —
+spotDL и yt-dlp обновятся до свежих версий. Либо вручную:
 
 ```bat
-python -m pip install -U spotdl "yt-dlp[default]"
+python\python.exe -m pip install -U spotdl "yt-dlp[default]"
 ```
 
-**Программа** — скачайте новый архив со страницы Releases и замените файлы
-(как минимум `spotify_dl_gui.py`). Настройки и скачанная музыка не затрагиваются.
+**Программа** — скачайте новый установщик или архив со страницы Releases и установите
+поверх (настройки и скачанная музыка не затрагиваются).
 
 ## Удаление
 
-```bat
-python -m pip uninstall spotdl yt-dlp
-```
+**Установленная версия**: «Параметры → Приложения → Spoty Downloader → Удалить»
+(или ярлык удаления в меню «Пуск»). Деинсталлятор предложит заодно убрать настройки
+и скачанные компоненты — музыкальные файлы останутся.
 
-Затем удалите папку программы и служебные папки:
+**Portable-версия**: просто удалите папку программы.
+
+Остатки в профиле (можно удалить вручную):
 
 - `%USERPROFILE%\.spotify_dl_gui` — настройки и логи;
 - `%USERPROFILE%\.spotdl` — ffmpeg и Deno.
 
-Если Deno ставился через winget — удалите его через «Параметры → Приложения».
-
 ## Структура проекта
 
 ```
-spotydownloader_v5.1/
+spotydownloader_v6.0/
 ├── spotify_dl_gui.py   # программа (GUI + логика скачивания и диагностики)
-├── install.bat         # установка зависимостей (один раз)
+├── install.bat         # установка компонентов и обновление (свой Python, spotDL, yt-dlp, ffmpeg, Deno)
 ├── run.bat             # запуск без консоли
+├── app.ico             # иконка программы
 ├── fonts/              # шрифт Inter (подключается приватно, без установки в систему)
 │   └── LICENSE_FONT    # SIL Open Font License 1.1
+├── python/             # автономный Python 3.12 (появляется после установки)
+├── install.log         # журнал установки (появляется после установки)
 └── README.md
 ```
 
@@ -229,21 +235,20 @@ error.log, список ошибок) и `.spotdl/` (ffmpeg, Deno).
 
 ## Релизы
 
-Каждая версия упакована в **один zip-архив** `spotydownloader_vX.Y.zip` — внутри все файлы
-этой версии. Скачивайте архив целиком, а не набор отдельных файлов.
+Каждая версия выходит в двух вариантах: **установщик** `SpotyDownloader-Setup-X.Y.exe`
+и **portable-архив** `spotydownloader_vX.Y.zip`. Внутри архива — все файлы этой версии;
+скачивайте его целиком, а не набор отдельных файлов.
 
-| Версия | Архив |
+| Версия | Файлы |
 | ------ | ----- |
-| v1.0 | `spotydownloader_v1.0.zip` |
-| v2.0 | `spotydownloader_v2.0.zip` |
-| v2.1 | `spotydownloader_v2.1.zip` |
-| v2.2 | `spotydownloader_v2.2.zip` |
-| v3.0 | `spotydownloader_v3.0.zip` |
-| v4.1 | `spotydownloader_v4.1.zip` |
-| v4.2 | `spotydownloader_v4.2.zip` |
-| v4.3 | `spotydownloader_v4.3.zip` |
+| v1.0–v4.3 | `spotydownloader_vX.Y.zip` (архивы прежних версий) |
 | v5.0 | `spotydownloader_v5.0.zip` |
-| **v5.1** | `spotydownloader_v5.1.zip` — последняя версия |
+| v5.1 | `spotydownloader_v5.1.zip` |
+| **v5.2** | `SpotyDownloader-Setup-6.0.exe` · `spotydownloader_v6.0.zip` — последняя версия |
+
+Новое в v6.0: установка больше не требует системного Python — программа ставит свой
+Python прямо в папку программы; появился установщик exe с ярлыками и деинсталлятором;
+`install.bat` ведёт журнал и повторяет скачивание при обрыве.
 
 ## Сторонние компоненты
 
@@ -253,6 +258,7 @@ error.log, список ошибок) и `.spotdl/` (ffmpeg, Deno).
 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) | загрузка аудио с YouTube |
 | [FFmpeg](https://ffmpeg.org/) | конвертация в `.m4a`, обложки |
 | [Deno](https://deno.com/) | JS-движок для yt-dlp |
+| [Python](https://www.python.org/) (python-build-standalone) | среда выполнения внутри папки программы |
 | [Inter](https://github.com/rsms/inter) | шрифт интерфейса (SIL OFL 1.1) |
 
 ---
